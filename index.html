@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BENZ STORE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+    }
+
+    .header {
+      background: black;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid gold;
+    }
+
+    .header h1 {
+      color: gold;
+      margin: 0;
+      letter-spacing: 4px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: #1a1a1a;
+      padding: 10px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .nav a:hover {
+      background: gold;
+      color: black;
+    }
+
+    .section {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      margin: auto;
+      border: 1px solid #333;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+    }
+
+    .btn {
+      background: gold;
+      color: black;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 95%;
+    }
+
+    .btn:hover {
+      background: orange;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .paybox {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      width: 250px;
+    }
+
+    .qr {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      border-top: 1px solid #333;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>BENZ STORE</h1>
+</div>
+
+<div class="nav">
+  <a href="#order">Order</a>
+  <a href="#payment">Payment</a>
+</div>
+
+<!-- AUTO ORDER -->
+<div class="section" id="order">
+  <h2 style="color:gold;">🔥 AUTO ORDER FORM</h2>
+
+  <div class="card">
+
+    <select id="game">
+      <option>FREE FIRE</option>
+      <option>MOBILE LEGEND</option>
+      <option>PUBG</option>
+    </select>
+
+    <input type="text" id="idgame" placeholder="Masukkan ID Game">
+
+    <select id="produk">
+      <option>Diamond 70</option>
+      <option>Diamond 140</option>
+      <option>Diamond 355</option>
+    </select>
+
+    <input type="number" id="jumlah" placeholder="Jumlah Order">
+
+    <button class="btn" onclick="order()">KIRIM ORDER VIA WHATSAPP</button>
+
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="section" id="payment">
+  <h2 style="color:gold;">💳 PAYMENT BENZ</h2>
+
+  <div class="grid">
+
+    <div class="paybox">
+      <h3>DANA</h3>
+      <p>Nomor: 0895323106400</p>
+    </div>
+
+    <div class="paybox">
+      <h3>QRIS</h3>
+      <p>Scan untuk pembayaran</p>
+      <!-- GANTI GAMBAR QRIS KAMU DI SINI -->
+      <img class="qr" src="https://via.placeholder.com/250x250.png?text=QRIS+BENZ+STORE">
+    </div>
+
+  </div>
+</div>
+
+<!-- SCRIPT ORDER -->
+<script>
+function order() {
+  let game = document.getElementById("game").value;
+  let id = document.getElementById("idgame").value;
+  let produk = document.getElementById("produk").value;
+  let jumlah = document.getElementById("jumlah").value;
+
+  let nomorWA = "62895370994581";
+
+  let pesan = 
+`Halo BENZ STORE 🔥
+Saya mau order:
+
+Game: ${game}
+ID: ${id}
+Produk: ${produk}
+Jumlah: ${jumlah}
+
+Mohon diproses ya`;
+
+  let url = "https://wa.me/" + 62895370994581 + "?text=" + encodeURIComponent(pesan);
+
+  window.open(url, "_blank");
+}
+</script>
+
+<div class="footer">
+  © 2026 BENZ STORE | Auto Order System
+</div>
+
+</body>
+</html>
